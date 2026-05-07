@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebastian — Automatización & IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #faf8f4;
+  --bg2:       #f3efe8;
+  --bg3:       #ede8df;
+  --ink:       #1c1814;
+  --ink2:      #3d3730;
+  --muted:     #9a8f82;
+  --border:    #ddd8cf;
+  --accent:    #c8622a;
+  --accent2:   #e8956d;
+  --accent-bg: #fdf0e8;
+  --warm:      #8b6f47;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,248,244,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Fraunces',serif;font-weight:600;font-size:20px;letter-spacing:-0.5px}
+.nav-logo em{color:var(--accent);font-style:italic}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--bg);background:var(--ink);padding:10px 24px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--accent)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 360px;padding:140px 60px 80px;align-items:center;position:relative}
+.hero::before{content:'';position:absolute;top:68px;right:0;bottom:0;width:360px;background:var(--bg2);border-left:1px solid var(--border);z-index:0}
+.hero-left{position:relative;z-index:1;padding-right:72px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:32px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
+.hero h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(46px,6vw,80px);line-height:1.06;letter-spacing:-2px;margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:16px;color:var(--muted);max-width:440px;line-height:1.85;margin-bottom:44px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-dark{background:var(--ink);color:var(--bg);padding:14px 34px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s;display:inline-block}
+.btn-dark:hover{background:var(--accent)}
+.btn-outline{border:1px solid var(--border);color:var(--ink2);padding:14px 34px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-outline:hover{border-color:var(--ink);color:var(--ink)}
+
+.hero-right{position:relative;z-index:1;padding:48px 40px;display:flex;flex-direction:column;gap:0}
+.stat-block{padding:28px 0;border-bottom:1px solid var(--border)}
+.stat-block:first-child{padding-top:0}
+.stat-block:last-child{border-bottom:none}
+.stat-num{font-family:'Fraunces',serif;font-size:50px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-2px}
+.stat-num sup{font-size:20px;color:var(--accent);vertical-align:super}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:6px}
+
+/* SECTIONS */
+section{padding:96px 60px}
+.sec-header{margin-bottom:56px}
+.sec-eye{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-eye::before{content:'';width:18px;height:1px;background:var(--accent)}
+.sec-title{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,4vw,50px);letter-spacing:-1.5px;line-height:1.1;color:var(--ink)}
+.sec-title em{font-style:italic;color:var(--accent)}
+.sec-sub{color:var(--muted);font-size:15px;line-height:1.8;max-width:420px;margin-top:12px}
+
+.divider{height:1px;background:var(--border);margin:0 60px}
+
+/* SERVICIOS */
+#servicios{background:var(--bg2)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.svc{background:var(--bg);padding:40px 32px;transition:background .25s}
+.svc:hover{background:var(--accent-bg)}
+.svc-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;margin-bottom:20px;display:block}
+.svc h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;letter-spacing:-0.5px;color:var(--ink);margin-bottom:12px;line-height:1.25}
+.svc p{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--warm);background:var(--bg2);border:1px solid var(--border);padding:4px 10px;letter-spacing:0.04em}
+.svc-price{border-top:1px solid var(--border);padding-top:22px;font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-0.5px}
+.svc-price small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0.06em;margin-top:4px}
+
+/* PROYECTOS */
+#proyectos{background:var(--bg)}
+.proj-table{border:1px solid var(--border)}
+.proj-head{display:grid;grid-template-columns:44px 1fr 200px 130px;gap:20px;padding:12px 28px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.proj-head span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+.proj-row{display:grid;grid-template-columns:44px 1fr 200px 130px;gap:20px;padding:28px;align-items:center;border-bottom:1px solid var(--border);transition:background .2s}
+.proj-row:last-child{border-bottom:none}
+.proj-row:hover{background:var(--accent-bg)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--border)}
+.pi h3{font-family:'Fraunces',serif;font-size:19px;font-weight:600;letter-spacing:-0.5px;color:var(--ink);margin-bottom:5px}
+.pi p{font-size:13px;color:var(--muted);line-height:1.6;max-width:380px}
+.ps{display:flex;flex-direction:column;gap:3px}
+.ps span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm)}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:5px 12px;display:inline-block;width:fit-content}
+.b-live{background:rgba(200,98,42,.08);color:var(--accent);border:1px solid rgba(200,98,42,.25)}
+.b-live::before{content:'● ';animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.b-built{background:var(--bg3);color:var(--muted);border:1px solid var(--border)}
+.b-wip{background:rgba(139,111,71,.08);color:var(--warm);border:1px solid rgba(139,111,71,.3)}
+.b-wip::before{content:'◐ '}
+
+/* STACK */
+#stack{background:var(--bg2)}
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.sg{margin-bottom:36px}
+.sg-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sk-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}
+.sk-name{font-size:14px;color:var(--ink2)}
+.sk-bar{width:96px;height:2px;background:var(--border)}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+.terminal{background:var(--ink);color:#d4c8b8;padding:28px 32px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.95;margin-bottom:28px}
+.t-bar{display:flex;gap:7px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.d{width:11px;height:11px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#ffbd2e}.d3{background:#28c840}
+.tg{color:#9ec8a8}.to{color:var(--accent2)}.td{color:#5a5248}
+
+.tech-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.tp{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm);background:var(--bg);border:1px solid var(--border);padding:7px 14px;letter-spacing:0.04em;transition:all .15s}
+.tp:hover{background:var(--accent-bg);border-color:var(--accent2);color:var(--accent)}
+
+/* CONTACTO */
+#contacto{background:var(--ink)}
+.contact-wrap{display:grid;grid-template-columns:1fr 460px;gap:72px;align-items:center}
+.cl h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(34px,4.5vw,58px);letter-spacing:-2px;color:var(--bg);line-height:1.1;margin-bottom:18px}
+.cl h2 em{font-style:italic;color:var(--accent2)}
+.cl p{color:#8a7f74;font-size:15px;line-height:1.8;max-width:380px}
+.cl .sec-eye{color:var(--accent2);margin-bottom:20px}
+.cl .sec-eye::before{background:var(--accent2)}
+.clinks{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.06)}
+.clink{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:#231f1a;text-decoration:none;color:#d4c8b8;font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s;gap:12px}
+.clink:hover{background:var(--accent);color:var(--bg)}
+.clink-label{display:flex;align-items:center;gap:12px}
+.clink-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);font-size:15px;flex-shrink:0;transition:background .2s}
+.clink:hover .clink-icon{background:rgba(255,255,255,.15)}
+.clink-arr{opacity:.4;font-size:16px;transition:opacity .2s}
+.clink:hover .clink-arr{opacity:1}
+
+/* FOOTER */
+footer{padding:26px 60px;background:#141210;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center}
+footer p{font-family:'JetBrains Mono',monospace;font-size:11px;color:#4a433c;letter-spacing:0.06em}
+footer span{color:var(--accent2)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:106px 24px 60px}
+  .hero::before{display:none}
+  .hero-left{padding-right:0}
+  .hero-right{flex-direction:row;gap:20px;flex-wrap:wrap;padding:32px 0 0}
+  section{padding:64px 24px}
+  .divider{margin:0 24px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .proj-head{display:none}
+  .proj-row{grid-template-columns:1fr;gap:10px;padding:20px}
+  .pn{display:none}
+  .stack-grid{grid-template-columns:1fr;gap:36px}
+  .contact-wrap{grid-template-columns:1fr;gap:36px}
+  footer{flex-direction:column;gap:8px;padding:20px 24px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">sebastiandev<em>.</em></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Trabajemos juntos</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Disponible para proyectos</div>
+    <h1>
+      Automatizo,<br>
+      construyo, <em>y<br>
+      escalo</em> ideas.
+    </h1>
+    <p class="hero-desc">
+      Desarrollo soluciones con IA, automatizaciones en la nube y herramientas digitales que hacen crecer negocios sin fricción. Desde Biobío, para cualquier parte del mundo.
+    </p>
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn-dark">Ver proyectos</a>
+      <a href="#contacto" class="btn-outline">Hablemos →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-block">
+      <div class="stat-num">3<sup>+</sup></div>
+      <div class="stat-label">Proyectos activos</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Ciudades monitoreadas</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Tiempo de respuesta</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="sec-header reveal">
+    <div class="sec-eye">Lo que hago</div>
+    <h2 class="sec-title">Servicios <em>disponibles</em></h2>
+    <p class="sec-sub">Soluciones técnicas concretas. Sin burocracia, con resultados medibles desde el primer día.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc reveal">
+      <span class="svc-num">01 — Automatización</span>
+      <h3>Bots & Automatizaciones con IA</h3>
+      <p>Bots inteligentes, pipelines automáticos y flujos de trabajo que conectan tus herramientas y modelos de lenguaje para que tu negocio opere solo.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Claude API</span><span class="tag">Webhooks</span><span class="tag">APIs REST</span>
+      </div>
+      <div class="svc-price">desde $150 USD<small>por proyecto · según complejidad</small></div>
+    </div>
+    <div class="svc reveal">
+      <span class="svc-num">02 — Web</span>
+      <h3>Landing Pages & Sitios Web</h3>
+      <p>Sitios que convierten, con diseño que destaca. Desde el concepto hasta el deploy, con IA integrada cuando agrega valor real.</p>
+      <div class="tags">
+        <span class="tag">HTML/CSS/JS</span><span class="tag">UX/UI</span><span class="tag">Chatbots</span><span class="tag">Deploy</span>
+      </div>
+      <div class="svc-price">desde $200 USD<small>por sitio · entrega 5–7 días</small></div>
+    </div>
+    <div class="svc reveal">
+      <span class="svc-num">03 — Cloud</span>
+      <h3>Soluciones en AWS</h3>
+      <p>Infraestructura serverless, bots corriendo 24/7, bases de datos y APIs a medida. Tu lógica de negocio siempre activa, sin servidores que mantener.</p>
+      <div class="tags">
+        <span class="tag">AWS Lambda</span><span class="tag">DynamoDB</span><span class="tag">SSM</span><span class="tag">API Gateway</span>
+      </div>
+      <div class="svc-price">desde $300 USD<small>por solución · soporte incluido</small></div>
+    </div>
+    <div class="svc reveal">
+      <span class="svc-num">04 — Académico</span>
+      <h3>Soporte en Tesis Universitarias</h3>
+      <p>Apoyo técnico y analítico para tesis de pregrado y postgrado. Análisis de datos, visualizaciones, automatización de procesos de investigación e integración de herramientas digitales.</p>
+      <div class="tags">
+        <span class="tag">Análisis de datos</span><span class="tag">Python</span><span class="tag">Visualización</span><span class="tag">Ingeniería</span>
+      </div>
+      <div class="svc-price">desde $80 USD<small>según alcance · 1 cliente activo ahora</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="sec-header reveal">
+    <div class="sec-eye">Portfolio</div>
+    <h2 class="sec-title">Proyectos <em>reales</em></h2>
+    <p class="sec-sub">Cosas que construí y que están funcionando ahora mismo.</p>
+  </div>
+  <div class="proj-table reveal">
+    <div class="proj-head">
+      <span>#</span><span>Proyecto</span><span>Stack</span><span>Estado</span>
+    </div>
+    <div class="proj-row">
+      <div class="pn">01</div>
+      <div class="pi">
+        <h3>Polymarket Weather Bot</h3>
+        <p>Bot de trading automático que opera en mercados de predicción climática. Cubre 8 ciudades globales con lógica de decisión basada en datos en tiempo real.</p>
+      </div>
+      <div class="ps">
+        <span>AWS Lambda · DynamoDB</span>
+        <span>Python · Polymarket API</span>
+        <span>USDC / Polygon</span>
+      </div>
+      <div><span class="badge b-live">Live</span></div>
+    </div>
+    <div class="proj-row">
+      <div class="pn">02</div>
+      <div class="pi">
+        <h3>TallerCheck</h3>
+        <p>Plataforma de reseñas y reservas para servicios locales en el Biobío. 33 comunas, 5 categorías. Modelo comisión + suscripción.</p>
+      </div>
+      <div class="ps">
+        <span>HTML / CSS / JS</span>
+        <span>WhatsApp API</span>
+        <span>Datos reales Biobío</span>
+      </div>
+      <div><span class="badge b-wip">En construcción</span></div>
+    </div>
+    <div class="proj-row">
+      <div class="pn">03</div>
+      <div class="pi">
+        <h3>MemoryOS</h3>
+        <p>Sistema de gestión de contexto y memoria para IAs. Los modelos recuerdan proyectos, preferencias y decisiones pasadas de forma persistente.</p>
+      </div>
+      <div class="ps">
+        <span>Claude API</span>
+        <span>Gestión de contexto</span>
+        <span>Automatización</span>
+      </div>
+      <div><span class="badge b-wip">En construcción</span></div>
+    </div>
+    <div class="proj-row">
+      <div class="pn">04</div>
+      <div class="pi">
+        <h3>Este Portfolio</h3>
+        <p>Diseño, desarrollo y deploy completo como herramienta de captación de clientes. Construido desde cero, sin templates.</p>
+      </div>
+      <div class="ps">
+        <span>HTML / CSS / JS</span>
+        <span>Diseño propio</span>
+        <span>GitHub Pages</span>
+      </div>
+      <div><span class="badge b-live">Este sitio</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="sec-header reveal">
+    <div class="sec-eye">Herramientas</div>
+    <h2 class="sec-title">Stack <em>técnico</em></h2>
+    <p class="sec-sub">Las tecnologías con las que construyo soluciones reales.</p>
+  </div>
+  <div class="stack-grid">
+    <div>
+      <div class="sg reveal">
+        <div class="sg-label">IA & Automatización</div>
+        <div class="sk-row"><span class="sk-name">Claude API / LLMs</span><div class="sk-bar"><div class="sk-fill" style="width:95%"></div></div></div>
+        <div class="sk-row"><span class="sk-name">Python · Bots & Scripts</span><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
+        <div class="sk-row"><span class="sk-name">Prompt Engineering</span><div class="sk-bar"><div class="sk-fill" style="width:92%"></div></div></div>
+        <div class="sk-row"><span class="sk-name">APIs & Webhooks</span><div class="sk-bar"><div class="sk-fill" style="width:88%"></div></div></div>
+      </div>
+      <div class="sg reveal">
+        <div class="sg-label">Cloud & Backend</div>
+        <div class="sk-row"><span class="sk-name">AWS Lambda</span><div class="sk-bar"><div class="sk-fill" style="width:86%"></div></div></div>
+        <div class="sk-row"><span class="sk-name">DynamoDB</span><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
+        <div class="sk-row"><span class="sk-name">AWS SSM / IAM</span><div class="sk-bar"><div class="sk-fill" style="width:78%"></div></div></div>
+      </div>
+      <div class="sg reveal">
+        <div class="sg-label">Frontend & Diseño</div>
+        <div class="sk-row"><span class="sk-name">HTML / CSS / JS</span><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
+        <div class="sk-row"><span class="sk-name">UI/UX Design</span><div class="sk-bar"><div class="sk-fill" style="width:82%"></div></div></div>
+        <div class="sk-row"><span class="sk-name">Landing Pages</span><div class="sk-bar"><div class="sk-fill" style="width:88%"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="terminal reveal">
+        <div class="t-bar"><div class="d d1"></div><div class="d d2"></div><div class="d d3"></div></div>
+        <div><span class="tg">sebastian@mac</span> ~ % <span style="color:#e8d5c0">whoami</span></div>
+        <div class="to">→ Automatizador · Biobío, Chile</div>
+        <br>
+        <div><span class="tg">sebastian@mac</span> ~ % <span style="color:#e8d5c0">ls proyectos/</span></div>
+        <div class="to">→ polymarket-bot/  tallercheck/</div>
+        <div class="to">&nbsp;&nbsp; memoryOS/  portfolio/</div>
+        <br>
+        <div><span class="tg">sebastian@mac</span> ~ % <span style="color:#e8d5c0">cat status.txt</span></div>
+        <div class="to">→ Disponible para proyectos ✓</div>
+        <div class="td"># respuesta en menos de 24h</div>
+      </div>
+      <div class="reveal">
+        <div class="sg-label" style="margin-bottom:14px">Tecnologías</div>
+        <div class="tech-wrap">
+          <span class="tp">Python</span><span class="tp">AWS Lambda</span><span class="tp">Claude API</span>
+          <span class="tp">DynamoDB</span><span class="tp">Polygon / Web3</span><span class="tp">HTML · CSS · JS</span>
+          <span class="tp">Polymarket</span><span class="tp">MetaMask</span><span class="tp">Git / GitHub</span>
+          <span class="tp">APIs REST</span><span class="tp">AWS SSM</span><span class="tp">Webhooks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="background:var(--ink)">
+  <div class="contact-wrap">
+    <div class="cl reveal">
+      <div class="sec-eye">Hablemos</div>
+      <h2>¿Tienes un<br>proyecto <em>en mente?</em></h2>
+      <p>Cuéntame qué necesitas y te digo cómo lo resolvemos. Respondo en menos de 24 horas.</p>
+    </div>
+    <div class="clinks reveal">
+      <a href="mailto:sebastiandev25@gmail.com" class="clink">
+        <div class="clink-label"><div class="clink-icon">📧</div>sebastiandev25@gmail.com</div>
+        <span class="clink-arr">→</span>
+      </a>
+      <a href="https://wa.me/56932446500" class="clink" target="_blank">
+        <div class="clink-label"><div class="clink-icon">💬</div>WhatsApp · +56 9 3244 6500</div>
+        <span class="clink-arr">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Sebastian</span> — Biobío, Chile</p>
+  <p>Construido con <span>código propio</span> · sin templates</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), i*80);
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
